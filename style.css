@@ -1,120 +1,295 @@
-.letter {
-  display: block;
-  width: 90%;
-  max-width: 750px;
-  position: relative;
-  perspective: 1000px;
-  -moz-perspective: 1000px;
-  -webkit-perspective: 1000px;
-  line-height: 1.4;
-  font-size: 14pt;
-  padding: 2em 2em;
-  margin: 75px auto;
-  font-style: italic;
-  color: #555;
-  background: #fafafa;
-  background: -moz-linear-gradient(top, #fff 0%, #eee 100%);
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#fff), color-stop(100%,#eee));
-  background: -webkit-linear-gradient(top, #fff 0%,#eee 100%);
-  background: -o-linear-gradient(top, #fff 0%,#eee 100%);
-  background: -ms-linear-gradient(top, #fff 0%,#eee 100%);
-  background: linear-gradient(to bottom, #fff 0%,#eee 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fff', endColorstr='#eee',GradientType=0 );
-  box-shadow: rgba(0,0,0,.1) 0 -5px 20px,rgba(0,0,0,.1) 0 0 2px;
-  z-index: 500;
+/* ===========================
+   Responsive Letter Design
+   Mobile First
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
-.letter:before,
-.letter:after {
-  content: '';
-  display: block;
-  width: calc(100% + 6px);
-  margin-left: -3px;
-  padding-bottom: 75px;
-  background: #fafafa;
-  position: absolute;
-  z-index: 0;
+
+html,
+body{
+    width:100%;
+    overflow-x:hidden;
+    background:#f2f2f2;
+    padding:20px 0;
+    font-family:Georgia, serif;
 }
-.letter:before {
-  -webkit-transform: rotateX(-30deg);
-  -moz-transform: rotateX(-30deg);
-  transform: rotateX(-30deg);
-  top: -72px;
-  left: 0;
-  background: -moz-linear-gradient(top, #fafafa 0%, #eaeaea 100%);
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#fafafa), color-stop(100%,#eaeaea));
-  background: -webkit-linear-gradient(top, #fafafa 0%,#eaeaea 100%);
-  background: -o-linear-gradient(top, #fafafa 0%,#eaeaea 100%);
-  background: -ms-linear-gradient(top, #fafafa 0%,#eaeaea 100%);
-  background: linear-gradient(to bottom, #fafafa 0%,#eaeaea 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fafafa', endColorstr='#eaeaea',GradientType=0 );
-  box-shadow: rgba(0,0,0,.1) 0 1px 1px;
-  border-top: 1px solid white;
+
+img{
+    max-width:100%;
+    height:auto;
 }
-.letter:after {
-  -webkit-transform: rotateX(30deg);
-  -moz-transform: rotateX(30deg);
-  transform: rotateX(30deg);
-  bottom: -72px;
-  left: 0;
-  background: -moz-linear-gradient(top, #eee 0%, #fff 100%);
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#eee), color-stop(100%,#fff));
-  background: -webkit-linear-gradient(top, #eee 0%,#fff 100%);
-  background: -o-linear-gradient(top, #eee 0%,#fff 100%);
-  background: -ms-linear-gradient(top, #eee 0%,#fff 100%);
-  background: linear-gradient(to bottom, #eee 0%,#fff 100%);
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eee', endColorstr='#fff',GradientType=0 );
-  box-shadow: rgba(0,0,0,.1) 0 0 30px, rgba(0,0,0,.1) 0 1px 2px;
+
+/* ===========================
+   Letter
+=========================== */
+
+.letter{
+    position:relative;
+    display:block;
+
+    width:calc(100% - 24px);
+    max-width:750px;
+
+    margin:50px auto;
+
+    padding:22px;
+
+    color:#555;
+    font-style:italic;
+    line-height:1.8;
+    font-size:clamp(15px,4vw,22px);
+
+    background:#fafafa;
+    background:linear-gradient(to bottom,#ffffff 0%,#eeeeee 100%);
+
+    box-shadow:
+        rgba(0,0,0,.12) 0 -5px 20px,
+        rgba(0,0,0,.10) 0 0 2px;
+
+    perspective:1000px;
+    -webkit-perspective:1000px;
+    -moz-perspective:1000px;
+
+    z-index:2;
 }
-@media (min-width: 500px) {
-  .letter:before,
-  .letter:after {
-    width: calc(100% + 10px);
-    margin-left: -5px;
-  }
+
+/* ===========================
+   Fold Effects
+=========================== */
+
+.letter::before,
+.letter::after{
+
+    content:"";
+
+    position:absolute;
+    left:0;
+
+    width:100%;
+    height:60px;
+
+    z-index:-1;
+
 }
-@media (min-width: 700px) {
-  body {
-    padding: 30px 0;
-  }
-  .letter {
-    margin: 100px auto;
-  }
-  .letter:before,
-  .letter:after {
-    width: calc(100% + 18px);
-    margin-left: -9px;
-  }
-  .letter:before,
-  .letter:after {
-    padding-bottom: 100px;
-  }
-  .letter:before {
-    top: -97px;
-  }
-  .letter:after {
-    bottom: -97px;
-  }
+
+.letter::before{
+
+    top:-58px;
+
+    transform:rotateX(-30deg);
+    -webkit-transform:rotateX(-30deg);
+    -moz-transform:rotateX(-30deg);
+
+    background:linear-gradient(to bottom,#fafafa 0%,#eaeaea 100%);
+
+    border-top:1px solid #fff;
+
+    box-shadow:
+        rgba(0,0,0,.08) 0 1px 2px;
+
 }
-@media (min-width: 900px) {
-  body {
-    padding: 50px 0;
-  }
-  .letter {
-    margin: 150px auto;
-  }
-  .letter:before,
-  .letter:after {
-    width: calc(100% + 28px);
-    margin-left: -14px;
-  }
-  .letter:before,
-  .letter:after {
-    padding-bottom: 150px;
-  }
-  .letter:before {
-    top: -147px;
-  }
-  .letter:after {
-    bottom: -147px;
-  }
+
+.letter::after{
+
+    bottom:-58px;
+
+    transform:rotateX(30deg);
+    -webkit-transform:rotateX(30deg);
+    -moz-transform:rotateX(30deg);
+
+    background:linear-gradient(to bottom,#eeeeee 0%,#ffffff 100%);
+
+    box-shadow:
+        rgba(0,0,0,.08) 0 1px 12px;
+
+}
+
+/* ===========================
+   Small Phones
+=========================== */
+
+@media (max-width:480px){
+
+    body{
+        padding:12px 0;
+    }
+
+    .letter{
+
+        width:calc(100% - 16px);
+
+        margin:35px auto;
+
+        padding:18px;
+
+        line-height:1.75;
+
+        font-size:16px;
+
+    }
+
+    .letter::before,
+    .letter::after{
+
+        height:45px;
+
+    }
+
+    .letter::before{
+
+        top:-43px;
+
+    }
+
+    .letter::after{
+
+        bottom:-43px;
+
+    }
+
+}
+
+/* ===========================
+   Tablets
+=========================== */
+
+@media (min-width:768px){
+
+    body{
+
+        padding:40px 0;
+
+    }
+
+    .letter{
+
+        width:92%;
+
+        margin:80px auto;
+
+        padding:35px;
+
+        font-size:19px;
+
+    }
+
+    .letter::before,
+    .letter::after{
+
+        width:calc(100% + 10px);
+
+        left:-5px;
+
+        height:90px;
+
+    }
+
+    .letter::before{
+
+        top:-88px;
+
+    }
+
+    .letter::after{
+
+        bottom:-88px;
+
+    }
+
+}
+
+/* ===========================
+   Desktop
+=========================== */
+
+@media (min-width:1024px){
+
+    body{
+
+        padding:60px 0;
+
+    }
+
+    .letter{
+
+        width:90%;
+
+        max-width:750px;
+
+        margin:120px auto;
+
+        padding:42px;
+
+        font-size:21px;
+
+    }
+
+    .letter::before,
+    .letter::after{
+
+        width:calc(100% + 18px);
+
+        left:-9px;
+
+        height:120px;
+
+    }
+
+    .letter::before{
+
+        top:-118px;
+
+    }
+
+    .letter::after{
+
+        bottom:-118px;
+
+    }
+
+}
+
+/* ===========================
+   Large Desktop
+=========================== */
+
+@media (min-width:1400px){
+
+    .letter{
+
+        max-width:800px;
+
+        font-size:22px;
+
+        padding:48px;
+
+    }
+
+    .letter::before,
+    .letter::after{
+
+        width:calc(100% + 24px);
+
+        left:-12px;
+
+        height:140px;
+
+    }
+
+    .letter::before{
+
+        top:-138px;
+
+    }
+
+    .letter::after{
+
+        bottom:-138px;
+
+    }
+
 }
